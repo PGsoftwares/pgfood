@@ -7,21 +7,6 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge" />
     <title>{% block title %}Dashboard{% endblock %} - PG Food Delivery</title>
 
-    <!-- Theme Initialization to Prevent Flash of Unstyled Content -->
-    <script>
-      (function() {
-        var theme = localStorage.getItem('tabler-theme') || localStorage.getItem('tabler-theme-mode');
-        if (!theme) {
-          theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-        }
-        if (theme === 'dark') {
-          document.documentElement.setAttribute('data-bs-theme', 'dark');
-        } else {
-          document.documentElement.removeAttribute('data-bs-theme');
-        }
-      })();
-    </script>
-
     <!-- Tabler Pro Stylesheets -->
     <link href="{% static 'tabler/dist/css/tabler.min.css' %}" rel="stylesheet" />
     <link href="{% static 'tabler/dist/css/tabler-flags.min.css' %}" rel="stylesheet" />
@@ -42,9 +27,6 @@
     {% block extra_css %}{% endblock %}
   </head>
   <body class="layout-fluid">
-    <!-- Tabler Theme Initialization Script -->
-    <script src="{% static 'tabler/dist/js/tabler-theme.min.js' %}"></script>
-
     <div class="page">
       <!-- Sidebar -->
       {% include 'includes/sidebar.html' %}
@@ -73,8 +55,15 @@
     <script src="{% static 'tabler/dist/js/tabler.min.js' %}"></script>
     <!-- ApexCharts Library from Tabler Dist -->
     <script src="{% static 'tabler/dist/libs/apexcharts/dist/apexcharts.min.js' %}"></script>
-    <!-- Theme Manager -->
-    <script src="{% static 'js/theme-manager.js' %}"></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        if (window.bootstrap && window.bootstrap.Tooltip) {
+          document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(function (el) {
+            new window.bootstrap.Tooltip(el);
+          });
+        }
+      });
+    </script>
 
     {% block extra_js %}{% endblock %}
   </body>

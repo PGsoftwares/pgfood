@@ -1,8 +1,8 @@
 # PG Food Delivery Management System — Admin Panel & Partner FastAPI
 
 A production-grade, enterprise Food Delivery Management System combining:
-1. **Django Tabler Pro Admin Panel**: A dashboard built with **Python Django**, **PostgreSQL**, and the **Purchased Tabler Pro Admin Template** (Bootstrap 5, Tabler Icons, ApexCharts, Dark/Light theme toggle).
-2. **FastAPI Partner App API**: A high-performance API backend implementing all 13 partner operational sections with JWT authentication, PostgreSQL integration, and Swagger UI at `/docs`.
+1. **Django Tabler Pro Admin Panel**: A dashboard built with **Python Django**, **PostgreSQL**, and the **Purchased Tabler Pro Admin Template** (Bootstrap 5, Tabler Icons, ApexCharts).
+2. **FastAPI Partner App API**: A high-performance API backend implementing all 13 partner operational sections with JWT authentication and PostgreSQL integration.
 
 ---
 
@@ -11,11 +11,10 @@ A production-grade, enterprise Food Delivery Management System combining:
 - **Backend Web Frameworks**:
   - **Django 6+**: Admin authentication, session security, ORM models, Tabler Pro views, migrations.
   - **FastAPI**: Asynchronous REST API backend serving the PG Partner Mobile & Web applications.
-  - **Unified ASGI Server**: Dual-dispatch in `config/asgi.py` routing `/v1/*`, `/docs`, `/redoc`, and `/openapi.json` to FastAPI, and all other routes to Django.
+  - **Unified ASGI Server**: Dual-dispatch in `config/asgi.py` routing `/v1/*` and `/health` to FastAPI, and all other routes to Django.
 - **Database**: PostgreSQL 18 (Database: `pgfood`, port: `5432`)
 - **Frontend Template**: Purchased Tabler Pro (v1.4.0) with Bootstrap 5
 - **Icons**: Tabler SVG Icons
-- **Theme Engine**: Single-click rounded-corner button with shadow toggling between **Light Mode** and **Dark Mode** across login, dashboard, and management views (persisted in `localStorage` with zero-flash rendering).
 - **Authentication**:
   - Admin Panel: Session-based Django authentication with email identifier and password hashing.
   - Partner App: Bearer JWT token authentication (`pyjwt`, `HS256`, 7-day expiry).
@@ -79,8 +78,8 @@ pgfood/
 │   │   ├── base.html               # Main dashboard layout (Sidebar + Header + Page Content)
 │   │   └── auth.html               # Login page layout
 │   ├── includes/
-│   │   ├── sidebar.html            # Sidebar with active links and Swagger API Docs
-│   │   └── header.html             # Top navbar with 1-click theme toggle & API Docs pill
+│   │   ├── sidebar.html            # Sidebar with active navigation links
+│   │   └── header.html             # Top navbar with notifications & user menu
 │   └── dashboard/
 │       ├── index.html              # Main Admin Dashboard (KPIs, ApexCharts, Recent Orders)
 │       ├── partner_applications.html # Review & verify onboarding applications
@@ -99,7 +98,6 @@ pgfood/
 ## 3. Partner API Specification (13 Sections)
 
 Base URL: `http://localhost:8000/v1` (or `http://localhost:8001/v1`)
-Interactive Swagger Docs: `http://localhost:8000/docs` (or `http://localhost:8001/docs`)
 
 | Section | Endpoint | Method | Description |
 |---|---|---|---|
@@ -170,9 +168,7 @@ Interactive Swagger Docs: `http://localhost:8000/docs` (or `http://localhost:800
 - **Food Catalog & Menu (`/dashboard/menu/`)**:
   - Categories overview with dish counts.
   - Food dishes table with Veg / Non-Veg badges, prices, and one-click In-Stock / Out-of-Stock toggles.
-- **Top Navigation & Theme**:
-  - Interactive **Swagger API Docs** pill button in the top navigation and sidebar.
-  - **1-Click Theme Switcher**: Rounded button with shadow toggling Light & Dark modes without dropdown friction.
+- **Top Navigation**:
   - Profile dropdown with My Profile and Change Password.
 
 ---
@@ -217,8 +213,6 @@ Runs both the Django Tabler Admin Panel and the FastAPI Partner API on the same 
 uvicorn config.asgi:application --host 127.0.0.1 --port 8000 --reload
 ```
 - Admin Panel: `http://127.0.0.1:8000/`
-- Partner API Swagger Docs: `http://127.0.0.1:8000/docs`
-- Partner API ReDoc: `http://127.0.0.1:8000/redoc`
 - API Base URL: `http://127.0.0.1:8000/v1`
 
 ### Option B: Dual Independent Processes
@@ -230,7 +224,6 @@ uvicorn config.asgi:application --host 127.0.0.1 --port 8000 --reload
   ```bash
   python run_api.py
   ```
-  FastAPI Swagger Docs: `http://127.0.0.1:8001/docs`
 
 ---
 

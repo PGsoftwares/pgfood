@@ -20,12 +20,18 @@ def test_suite():
             failed += 1
             print(f"[FAIL] {name}: {details}")
 
-    print("--- 1. Testing Root & Docs ---")
+    print("--- 1. Testing Root & Disabled Docs ---")
     r = client.get("/")
     check("GET /", r.status_code == 200 and r.json().get("status") == "online", r.text)
 
+    r = client.get("/docs")
+    check("GET /docs disabled (404)", r.status_code == 404, r.text)
+
+    r = client.get("/redoc")
+    check("GET /redoc disabled (404)", r.status_code == 404, r.text)
+
     r = client.get("/openapi.json")
-    check("GET /openapi.json", r.status_code == 200, r.text)
+    check("GET /openapi.json disabled (404)", r.status_code == 404, r.text)
 
     print("\n--- 2. Section 1: Auth & Password Reset ---")
     r = client.post("/v1/auth/login", json={"identifier": "9876543210", "password": "Password@123"})
@@ -64,6 +70,17 @@ def test_suite():
         },
     )
     check("POST /v1/registration/owner-details", r.status_code == 201, r.text)
+
+    r = client.post(
+        "/registration/owner-details",
+        json={
+            "ownerName": "Test Partner Direct",
+            "mobileNumber": "9811223345",
+            "email": "testpartner2@example.com",
+            "password": "Password@123",
+        },
+    )
+    check("POST /registration/owner-details", r.status_code == 201, r.text)
 
     r = client.get("/v1/registration/status?mobile=9876543210")
     check("GET /v1/registration/status", r.status_code == 200, r.text)

@@ -282,15 +282,10 @@ document.addEventListener("DOMContentLoaded", function () {
   const salesDatasets = {{ sales_data_json|safe }};
   const orderStatsData = {{ order_stats_json|safe }};
 
-  function isDarkTheme() {
-    return document.documentElement.getAttribute('data-bs-theme') === 'dark';
-  }
-
   // Common ApexCharts Palette & Configuration
   function getSalesChartOptions(timeframe) {
     const data = salesDatasets[timeframe] || salesDatasets.daily;
-    const isDark = isDarkTheme();
-    
+
     return {
       chart: {
         type: "area",
@@ -301,14 +296,14 @@ document.addEventListener("DOMContentLoaded", function () {
         animations: { enabled: true, easing: 'easeinout', speed: 500 }
       },
       theme: {
-        mode: isDark ? 'dark' : 'light'
+        mode: 'light'
       },
       dataLabels: { enabled: false },
       fill: {
         type: "gradient",
         gradient: {
           shadeIntensity: 1,
-          opacityFrom: isDark ? 0.45 : 0.4,
+          opacityFrom: 0.4,
           opacityTo: 0.05,
           stops: [0, 95, 100]
         }
@@ -318,7 +313,7 @@ document.addEventListener("DOMContentLoaded", function () {
         curve: "smooth"
       },
       grid: {
-        borderColor: isDark ? '#2c3b53' : '#e6e8eb',
+        borderColor: '#e6e8eb',
         strokeDashArray: 4,
         padding: { top: 0, right: 10, left: 10, bottom: 0 }
       },
@@ -336,7 +331,7 @@ document.addEventListener("DOMContentLoaded", function () {
       xaxis: {
         labels: {
           padding: 4,
-          style: { colors: isDark ? '#a0aec0' : '#6c7a91' }
+          style: { colors: '#6c7a91' }
         },
         tooltip: { enabled: false },
         axisBorder: { show: false },
@@ -348,7 +343,7 @@ document.addEventListener("DOMContentLoaded", function () {
             formatter: function (val) {
               return "₹" + (val >= 1000 ? (val / 1000).toFixed(0) + "k" : val);
             },
-            style: { colors: isDark ? '#a0aec0' : '#6c7a91' }
+            style: { colors: '#6c7a91' }
           }
         },
         {
@@ -357,17 +352,17 @@ document.addEventListener("DOMContentLoaded", function () {
             formatter: function (val) {
               return Math.round(val);
             },
-            style: { colors: isDark ? '#a0aec0' : '#6c7a91' }
+            style: { colors: '#6c7a91' }
           }
         }
       ],
       legend: {
         position: 'top',
         horizontalAlign: 'right',
-        labels: { colors: isDark ? '#cbd5e1' : '#495057' }
+        labels: { colors: '#495057' }
       },
       tooltip: {
-        theme: isDark ? 'dark' : 'light',
+        theme: 'light',
         shared: true,
         intersect: false
       }
@@ -396,7 +391,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
   // Order Fulfillment Donut Chart
   function getOrderDonutOptions() {
-    const isDark = isDarkTheme();
     return {
       chart: {
         type: "donut",
@@ -405,17 +399,17 @@ document.addEventListener("DOMContentLoaded", function () {
         sparkline: { enabled: false }
       },
       theme: {
-        mode: isDark ? 'dark' : 'light'
+        mode: 'light'
       },
       labels: orderStatsData.labels,
       series: orderStatsData.series,
       colors: orderStatsData.colors,
       legend: {
         position: 'bottom',
-        labels: { colors: isDark ? '#cbd5e1' : '#495057' }
+        labels: { colors: '#495057' }
       },
       tooltip: {
-        theme: isDark ? 'dark' : 'light',
+        theme: 'light',
         fillSeriesColor: false
       },
       plotOptions: {
@@ -444,18 +438,6 @@ document.addEventListener("DOMContentLoaded", function () {
     donutChart = new ApexCharts(donutChartEl, getOrderDonutOptions());
     donutChart.render();
   }
-
-  // Listen for Dark/Light Theme Switching Events to live-update charts
-  window.addEventListener('pgfood:theme-changed', function () {
-    const activeTimeframeBtn = document.querySelector('[data-timeframe].active');
-    const currentTimeframe = activeTimeframeBtn ? activeTimeframeBtn.getAttribute('data-timeframe') : 'daily';
-    if (salesChart) {
-      salesChart.updateOptions(getSalesChartOptions(currentTimeframe));
-    }
-    if (donutChart) {
-      donutChart.updateOptions(getOrderDonutOptions());
-    }
-  });
 });
 </script>
 {% endblock %}

@@ -24,15 +24,6 @@
 
     <!-- Right Side Navigation Controls -->
     <div class="navbar-nav flex-row order-md-last ms-auto align-items-center">
-      <!-- FastAPI Swagger Link Pill Button -->
-      <div class="nav-item me-2 d-none d-sm-block">
-        <a href="/docs" target="_blank" class="btn btn-sm btn-outline-primary rounded-pill shadow-sm d-flex align-items-center px-3" title="Open Interactive FastAPI Swagger Documentation" data-bs-toggle="tooltip" data-bs-placement="bottom">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon me-1"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z"/><line x1="9" y1="9" x2="10" y2="9"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="15" y2="17"/></svg>
-          <span class="fw-semibold">Swagger API</span>
-          <span class="badge bg-green text-white ms-2 py-0 px-1 rounded-pill" style="font-size: 0.65rem;">v1</span>
-        </a>
-      </div>
-
       <!-- Search Icon (Visual Placeholder) -->
       <div class="nav-item me-2">
         <a href="javascript:void(0)" class="nav-link px-2 text-secondary" title="Search" data-bs-toggle="tooltip">
@@ -45,7 +36,7 @@
       </div>
 
       <!-- Notification Icon (Visual Placeholder with Dropdown) -->
-      <div class="nav-item dropdown me-2">
+      <div class="nav-item dropdown me-3">
         <a href="javascript:void(0)" class="nav-link px-2 text-secondary position-relative" data-bs-toggle="dropdown" tabindex="-1" aria-label="Show notifications">
           <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icon-tabler-bell">
             <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
@@ -82,25 +73,6 @@
             </div>
           </div>
         </div>
-      </div>
-
-      <!-- One-Click Professional Dark / Light Theme Toggle (Rounded Corner Button with Shadow) -->
-      <div class="nav-item me-3">
-        <!-- In Light Mode: Shows Moon icon, clicking activates Dark Mode -->
-        <button type="button" class="btn btn-icon btn-outline-secondary rounded-3 shadow-sm hide-theme-dark theme-toggle-btn" title="Switch to Dark Mode" data-bs-toggle="tooltip" data-bs-placement="bottom" aria-label="Switch to Dark Mode">
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icon-tabler-moon">
-            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
-            <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
-          </svg>
-        </button>
-        <!-- In Dark Mode: Shows Sun icon with gold accent, clicking activates Light Mode -->
-        <button type="button" class="btn btn-icon btn-outline-secondary rounded-3 shadow-sm hide-theme-light theme-toggle-btn" title="Switch to Light Mode" data-bs-toggle="tooltip" data-bs-placement="bottom" aria-label="Switch to Light Mode">
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icon-tabler-sun text-warning">
-            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
-            <path d="M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" />
-            <path d="M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7" />
-          </svg>
-        </button>
       </div>
 
       <!-- Admin Profile Dropdown -->

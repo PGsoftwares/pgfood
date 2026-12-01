@@ -47,9 +47,9 @@ app = FastAPI(
         "Production-grade FastAPI backend for PG Food Delivery Partner App & Merchant Portal. "
         "Supports all 13 partner operational sections with PostgreSQL integration and JWT authentication."
     ),
-    docs_url="/docs",
-    redoc_url="/redoc",
-    openapi_url="/openapi.json",
+    docs_url=None,
+    redoc_url=None,
+    openapi_url=None,
 )
 
 # Enable CORS for cross-origin mobile app and frontend web requests
@@ -94,10 +94,8 @@ def root():
         "status": "online",
         "service": "PG Partner App API",
         "version": "1.0.0",
-        "docsUrl": "/docs",
-        "redocUrl": "/redoc",
         "endpointsPrefix": "/v1",
-        "message": "Welcome to PG Partner App API Backend. Visit /docs for the interactive Swagger documentation.",
+        "message": "Welcome to PG Partner App API Backend.",
     }
 
 
