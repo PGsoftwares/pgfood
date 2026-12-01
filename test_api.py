@@ -81,6 +81,30 @@ def test_suite():
         },
     )
     check("POST /registration/owner-details", r.status_code == 201, r.text)
+    reg_id = r.json().get("registrationId", "REG-2026-9890")
+
+    r = client.post(
+        "/v1/registration/restaurant-details",
+        data={
+            "registrationId": reg_id,
+            "restaurantName": "Royal Spice Kitchen",
+            "restaurantType": "Fine Dining",
+            "description": "Authentic North Indian curries and Mughlai delicacies",
+            "cuisines": '["North Indian", "Biryani", "Mughlai"]',
+        },
+    )
+    check("POST /v1/registration/restaurant-details", r.status_code == 200 and r.json().get("success") is True, r.text)
+
+    r = client.post(
+        "/v1/registration/documents",
+        data={
+            "registrationId": reg_id,
+            "fssaiNumber": "12345678901234",
+            "panNumber": "ABCDE1234F",
+            "gstNumber": "29ABCDE1234F1Z5",
+        },
+    )
+    check("POST /v1/registration/documents", r.status_code == 200 and r.json().get("success") is True, r.text)
 
     r = client.get("/v1/registration/status?mobile=9876543210")
     check("GET /v1/registration/status", r.status_code == 200, r.text)
@@ -124,8 +148,28 @@ def test_suite():
     r = client.get("/v1/menu/categories")
     check("GET /v1/menu/categories", r.status_code == 200 and len(r.json()) > 0, r.text)
 
+    r = client.post(
+        "/v1/menu/categories",
+        data={"name": "Test Starters", "status": "true"},
+    )
+    check("POST /v1/menu/categories", r.status_code == 201 and r.json().get("success") is True, r.text)
+
     r = client.get("/v1/menu/items")
     check("GET /v1/menu/items", r.status_code == 200 and len(r.json()) > 0, r.text)
+
+    r = client.post(
+        "/v1/menu/items",
+        data={
+            "name": "Test Tikka",
+            "description": "Tandoori appetizer",
+            "category": "Test Starters",
+            "type": "veg",
+            "price": "220",
+            "prepTimeMinutes": "15",
+            "available": "true",
+        },
+    )
+    check("POST /v1/menu/items", r.status_code == 201 and r.json().get("success") is True, r.text)
 
     r = client.patch("/v1/menu/items/FOOD-101/availability", json={"available": True})
     check("PATCH /v1/menu/items/{id}/availability", r.status_code == 200, r.text)

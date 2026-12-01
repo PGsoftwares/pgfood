@@ -39,7 +39,7 @@ def register_owner_details(payload: OwnerDetailsRequest):
 
 
 @router.post("/restaurant-details")
-async def register_restaurant_details(
+def register_restaurant_details(
     registrationId: str = Form(...),
     restaurantName: str = Form(...),
     restaurantType: str = Form(...),
@@ -106,7 +106,7 @@ def register_address(payload: AddressDetailsRequest):
 
 
 @router.post("/documents")
-async def upload_documents(
+def upload_documents(
     registrationId: str = Form(...),
     fssaiNumber: str = Form(...),
     panNumber: str = Form(...),

@@ -33,7 +33,7 @@ def get_categories():
 
 
 @router.post("/categories", status_code=201)
-async def create_category(
+def create_category(
     name: str = Form(...),
     image: Optional[UploadFile] = File(None),
     status: bool = Form(True)
@@ -130,7 +130,7 @@ def get_food_items(
 
 
 @router.post("/items", status_code=201)
-async def add_food_item(
+def add_food_item(
     name: str = Form(...),
     description: str = Form(""),
     category: str = Form("Main Course"),
